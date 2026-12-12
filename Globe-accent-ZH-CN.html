@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球英语口音地图</title>
+<style>
+  :root {
+    --bg: #FFFFFF; --surface: #F3F3F3; --text: #1A1A1A;
+    --accent: #0078D4; --border: #E0E0E0; --muted: #666;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1E1E1E; --surface: #2D2D2D; --text: #E8E8E8;
+      --accent: #4CC2FF; --border: #444; --muted: #AAA;
+    }
+  }
+  [data-theme="dark"] {
+    --bg: #1E1E1E; --surface: #2D2D2D; --text: #E8E8E8;
+    --accent: #4CC2FF; --border: #444; --muted: #AAA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; border-radius: 0 !important; }
+  body { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); padding: 1.5rem; transition: 0.2s; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--accent); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+  h1 { font-size: 1.5rem; font-weight: 300; letter-spacing: 1px; }
+  .theme-toggle { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.5rem 1rem; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.4rem 1rem; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); padding: 1.2rem; transition: border-color 0.2s; }
+  .card:hover { border-color: var(--accent); }
+  .card h2 { font-size: 1.1rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .tag { display: inline-block; border: 1px solid var(--border); padding: 0.1rem 0.4rem; font-size: 0.75rem; margin: 0 0.3rem 0.4rem 0; color: var(--muted); }
+  .desc { font-size: 0.9rem; margin-bottom: 0.8rem; line-height: 1.5; }
+  .watch { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 0.6rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>全球英语口音地图</h1>
+  <button class="theme-toggle" id="themeToggle">🌙 深色</button>
+</header>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards('all')">全部</button>
+  <button class="filter-btn" onclick="filterCards('british')">不列颠群岛</button>
+  <button class="filter-btn" onclick="filterCards('na')">北美</button>
+  <button class="filter-btn" onclick="filterCards('oceania')">大洋洲</button>
+  <button class="filter-btn" onclick="filterCards('asia')">亚洲</button>
+  <button class="filter-btn" onclick="filterCards('europe')">欧洲</button>
+  <button class="filter-btn" onclick="filterCards('africa')">非洲与中东</button>
+</div>
+
+<main class="grid" id="grid">
+  <!-- 不列颠 -->
+  <div class="card" data-region="british">
+    <h2>威尔士</h2>
+    <div><span class="tag">清晰 /l/</span><span class="tag">语调轻快</span></div>
+    <p class="desc">所有位置都发清晰的 /l/，语调被形容为“有音乐感”。</p>
+    <p class="watch"><strong>预判：</strong>听起来比标准英音更富有起伏。</p>
+  </div>
+  <div class="card" data-region="british">
+    <h2>苏格兰</h2>
+    <div><span class="tag">暗 /l/</span><span class="tag">保留 /r/</span></div>
+    <p class="desc">倾向使用含糊的暗 /l/；标准英音中不发音的词尾 r 在这里可能保留。</p>
+    <p class="watch"><strong>预判：</strong>语速快，元音发音位置靠后。</p>
+  </div>
+  <div class="card" data-region="british">
+    <h2>爱尔兰</h2>
+    <div><span class="tag">卷舌</span><span class="tag">th→t/d</span></div>
+    <p class="desc">强烈卷舌（类似美音）；th 常发成齿龈塞音 t 或 d。</p>
+    <p class="watch"><strong>预判：</strong>语调起伏非常大，think 听起来像 tink。</p>
+  </div>
+  
+  <!-- 北美 -->
+  <div class="card" data-region="na">
+    <h2>美国</h2>
+    <div><span class="tag">卷舌 /r/</span><span class="tag">/t/ 浊化</span></div>
+    <p class="desc">词尾和辅音前的 r 都发音；元音间的 t 浊化成 d（Flap T）。</p>
+    <p class="watch"><strong>预判：</strong>water 像 wader，better 像 bedder。</p>
+  </div>
+  <div class="card" data-region="na">
+    <h2>加拿大</h2>
+    <div><span class="tag">加拿大抬升</span></div>
+    <p class="desc">/aɪ/ 和 /aʊ/ 在清辅音前舌位抬高。</p>
+    <p class="watch"><strong>预判：</strong>about 听起来像 a boat，writer 和 rider 元音不同。</p>
+  </div>
+
+  <!-- 大洋洲 -->
+  <div class="card" data-region="oceania">
+    <h2>澳大利亚</h2>
+    <div><span class="tag">元音前移</span></div>
+    <p class="desc">短元音普遍前移或抬高，懒音较多，辅音常被吞掉。</p>
+    <p class="watch"><strong>预判：</strong>today 听起来像 to die，Australia 像 Austraya。</p>
+  </div>
+  <div class="card" data-region="oceania">
+    <h2>新西兰</h2>
+    <div><span class="tag">/ɪ/ 中央化</span></div>
+    <p class="desc">kit 的短元音变成 schwa 音（类似“呃”）。</p>
+    <p class="watch"><strong>预判：</strong>语流常带有高升调，听起来像在问问题。</p>
+  </div>
+
+  <!-- 亚洲 -->
+  <div class="card" data-region="asia">
+    <h2>中国</h2>
+    <div><span class="tag">词尾吞音</span><span class="tag">/θ/→/s/</span></div>
+    <p class="desc">受汉语影响，辅音簇易加元音，声调痕迹明显。</p>
+    <p class="watch"><strong>预判：</strong>注意对方可能把 very 读成 wery。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>日本</h2>
+    <div><span class="tag">r/l 不分</span><span class="tag">加元音</span></div>
+    <p class="desc">元音只有5个；辅音后极易加元音；/v/ 发成 /b/。</p>
+    <p class="watch"><strong>预判：</strong>big 听起来像 biggy，very 像 bery。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>韩国</h2>
+    <div><span class="tag">/f/ /v/ 困难</span><span class="tag">清浊不分</span></div>
+    <p class="desc">/f/ 常发成 /p/；缺乏清浊对立（b/p, d/t, g/k 难区分）。</p>
+    <p class="watch"><strong>预判：</strong>发音较“直”，缺乏明显的重音弱读起伏。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>印度</h2>
+    <div><span class="tag">清浊不分</span><span class="tag">音节计时</span></div>
+    <p class="desc">典型的音节计时，重音对比弱；t/d 和 p/b 听起来几乎一样，带卷舌音。</p>
+    <p class="watch"><strong>预判：</strong>time 和 dime 听起来一样，语速快且顿挫。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>新加坡/马来西亚</h2>
+    <div><span class="tag">长短元音不分</span><span class="tag">词尾吞音</span></div>
+    <p class="desc">受汉语/马来语影响，重音较平，词尾辅音常省略。</p>
+    <p class="watch"><strong>预判：</strong>句尾常带 lah, leh 等语气词，want 像 wan。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>菲律宾</h2>
+    <div><span class="tag">p/b 易混</span></div>
+    <p class="desc">融合当地语言和美音，送气音区分不清，f 和 v 常被替换。</p>
+    <p class="watch"><strong>预判：</strong>语速通常较快，受美音影响大。</p>
+  </div>
+  <div class="card" data-region="asia">
+    <h2>泰国/越南</h2>
+    <div><span class="tag">声调/语调平</span></div>
+    <p class="desc">受本土声调语言影响，语调趋平；越南语习惯词尾完全不发音。</p>
+    <p class="watch"><strong>预判：</strong>单词的尾音（如 k, t, p）几乎听不见。</p>
+  </div>
+
+  <!-- 欧洲 -->
+  <div class="card" data-region="europe">
+    <h2>法国</h2>
+    <div><span class="tag">h 不发音</span><span class="tag">重音后移</span></div>
+    <p class="desc">词首 h 普遍脱落，/r/ 发小舌音（像漱口）。</p>
+    <p class="watch"><strong>预判：</strong>happy 像 appy，词重音落在最后。</p>
+  </div>
+  <div class="card" data-region="europe">
+    <h2>德国</h2>
+    <div><span class="tag">/w/偏 /v/</span><span class="tag">词尾清化</span></div>
+    <p class="desc">词尾浊辅音清化（dog 像 dock），辅音发得较硬。</p>
+    <p class="watch"><strong>预判：</strong>what 像 vat。</p>
+  </div>
+  <div class="card" data-region="europe">
+    <h2>西班牙/意大利</h2>
+    <div><span class="tag">加元音</span><span class="tag">长短音弱</span></div>
+    <p class="desc">元音纯且短，词尾常加元音，b 和 v 不分。</p>
+    <p class="watch"><strong>预判：</strong>speak 像 espeak，big 像 biggy。</p>
+  </div>
+  <div class="card" data-region="europe">
+    <h2>俄罗斯/东欧</h2>
+    <div><span class="tag">节奏平</span><span class="tag">弱读少</span></div>
+    <p class="desc">受斯拉夫语系影响，缺乏弱读，词尾浊辅音清化。</p>
+    <p class="watch"><strong>预判：</strong>句子每个音节都很重，听起来很“硬”。</p>
+  </div>
+
+  <!-- 非洲与中东 -->
+  <div class="card" data-region="africa">
+    <h2>阿拉伯语背景</h2>
+    <div><span class="tag">p/b 不分</span><span class="tag">清浊弱</span></div>
+    <p class="desc">缺乏 /p/ 音，常发成 /b/；th 和 v 音困难。</p>
+    <p class="watch"><strong>预判：</strong>pin 和 bin 听起来完全一样。</p>
+  </div>
+  <div class="card" data-region="africa">
+    <h2>南非</h2>
+    <div><span class="tag">卷舌</span><span class="tag">强送气</span></div>
+    <p class="desc">受多语种影响，有强送气和卷舌，倾向音节计时。</p>
+    <p class="watch"><strong>预判：</strong>口音混合了英式与独特的本土特征。</p>
+  </div>
+  <div class="card" data-region="africa">
+    <h2>尼日利亚/西非</h2>
+    <div><span class="tag">元音简化</span></div>
+    <p class="desc">受美音影响，元音间的 t 浊化，th 被替换。</p>
+    <p class="watch"><strong>预判：</strong>语调起伏大，有独特的节奏感。</p>
+  </div>
+</main>
+
+<script>
+  // 主题切换逻辑
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  function updateText() {
+    const isDark = root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    toggle.textContent = isDark ? '☀️ 浅色' : '🌙 深色';
+  }
+  updateText();
+  toggle.onclick = () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' || (!root.hasAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    updateText();
+  };
+
+  // 筛选逻辑（不依赖渲染，直接控制显示隐藏）
+  function filterCards(region) {
+    const cards = document.querySelectorAll('.card');
+    const btns = document.querySelectorAll('.filter-btn');
+    
+    // 按钮状态
+    btns.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // 卡片显示隐藏
+    cards.forEach(card => {
+      if (region === 'all' || card.dataset.region === region) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
